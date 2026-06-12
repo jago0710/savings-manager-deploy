@@ -177,7 +177,7 @@ export default function Loans() {
             });
             }
             return(
-                <div className="flex items-center gap-2 font-bold text-xl md:text-3xl text-gray-700">
+                <div className="flex items-center gap-2 font-semibold text-xl md:text-3xl text-gray-700">
                     <p>Total:</p>
                     <p>{Intl.NumberFormat("de-DE", {
                       style: "currency",
@@ -413,11 +413,11 @@ export default function Loans() {
                       }
                     {/**Este bloque se renderizará cuando se haga uan consulta a bbdd y no se encuentren resultados*/}
                     <div hidden={loans[0]?.loans?.length <= 0 ? false : true} className="m-2 md:mt-2 bg-white border h-[calc(100%-65px)] md:h-[calc(100vh-89px)] border-gray-200 rounded-md p-5 flex gap-3 justify-center items-center text-xl md:text-3xl text-gray-500">
-                        <h1 className="text-center">No encontramos prestamos <span className="pi pi-sparkles" style={screen.width > 500 ? {fontSize: '1.5rem'} : {fontSize: '1rem'}}></span></h1>
+                        <h1 className="text-center h1-custom">No encontramos prestamos <span className="pi pi-sparkles" style={screen.width > 500 ? {fontSize: '1.5rem'} : {fontSize: '1rem'}}></span></h1>
                     </div>
 
                     <div hidden={!selectedAccount ? false : true} className="m-2 md:mt-2 bg-white border h-[calc(100%-65px)] md:h-[calc(100vh-89px)] border-gray-200 rounded-md p-5 flex gap-3 justify-center items-center text-xl md:text-3xl text-gray-500">
-                        <h1>Selecciona una cuenta <span className="pi pi-search" style={screen.width > 500 ? {fontSize: '1.5rem'} : {fontSize: '1rem'}}></span></h1>
+                        <h1 className="h1-custom">Selecciona una cuenta <span className="pi pi-search" style={screen.width > 500 ? {fontSize: '1.5rem'} : {fontSize: '1rem'}}></span></h1>
                     </div>
                 </div>
             </div>

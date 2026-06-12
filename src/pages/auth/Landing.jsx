@@ -19,10 +19,10 @@ export default function Landing(){
            </section>
             <section id="content" className="flex lg:flex-row flex-col-reverse h-full  items-center justify-end md:justify-center gap-6">
                 <div className="flex flex-col md:gap-6 gap-8 w-[90%] md:w-[40%]">
-                    <h1 className="lg:text-6xl text-3xl font-bold">
+                    <h1 className="lg:text-6xl text-3xl font-semibold h1-custom">
                         Empieza y ten tus cuentas controladas
                     </h1>
-                    <p className="text-[#2566af] text-3xl font-bold">¿Que ofrecemos?</p>
+                    <p className="text-[#2566af] text-3xl font-semibold">¿Que ofrecemos?</p>
                     <div className="text-gray-600 lg:text-2xl">
                         <ul>
                             <li>Registro de movimientos <i className="pi pi-check" style={{color: 'green', fontSize: '1rem'}}></i></li>
