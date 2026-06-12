@@ -286,7 +286,7 @@ const addMovementToFirestore = async (newMovement) => {
       <Navbar page="MOVIMIENTOS"/>
       <div className="flex flex-col w-full mt-16 md:mt-0 md:ml-67 overflow-auto">
         <div className="hidden w-full py-5 px-5 md:flex justify-between gap-1 text-xl border-b bg-white border-b-gray-200">
-          <h1 className="font-bold font-sans">MOVIMIENTOS</h1>
+          <h1 className="font-semibold font-sans h1-custom">MOVIMIENTOS</h1>
           <div className="flex flex-row gap-2">
             <a className="bg-gray-500 text-white text-lg py-1 px-2 rounded-md" href={`/loans/${count}`}>Ver prestamos</a>
             <a className="bg-gray-500 text-white text-lg py-1 px-2 rounded-md" href={`/dashboard/${count}`}>Ver dashboard</a>
@@ -295,8 +295,8 @@ const addMovementToFirestore = async (newMovement) => {
         <div className="flex flex-col gap-2 lg:gap-2 w-full p-2 md:p-2">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-2">
           <div className="border border-gray-300 rounded-lg p-4 flex flex-col gap-2 bg-white">
-            <p className="font-bold text-2xl">Resumen de la cuenta</p>
-            {/**<b className="font-bold text-3xl">
+            <p className="font-semibold text-2xl">Resumen de la cuenta</p>
+            {/**<b className="font-semibold text-3xl">
               Saldo:{" "}
               {Intl.NumberFormat("de-DE", {
                 style: "currency",
@@ -344,7 +344,7 @@ const addMovementToFirestore = async (newMovement) => {
           </div>
           {/**ACCIONES RÁPIDAS PAR INGRESAR DINERO O RETIRAR */}
           <div className="border border-gray-300 rounded-lg p-4 flex gap-2 flex-col bg-white">
-            <p className="font-bold text-2xl mb-2">Acciones Rápidas</p>
+            <p className="font-semibold text-2xl mb-2">Acciones Rápidas</p>
             <div className="grid gap-2 sm:grid-cols-1 lg:grid-cols-1 ">
               <div className="flex flex-col md:flex-row gap-3 items-center">
                 <Dropdown className="w-full md:w-1/2" value={typeMovement} placeholder="Seleccionar una opción" onChange={(e) => setTypeMovement(e.value)} options={movementsOptions} optionLabel="label"  />
@@ -376,7 +376,7 @@ const addMovementToFirestore = async (newMovement) => {
         </div>
         {screen.width > 550 ? 
         <div className="border border-gray-300 bg-white rounded-lg p-4 w-full">
-          <p className="font-bold text-2xl mb-5">Historial de movimientos</p>
+          <p className="font-semibold text-2xl mb-5">Historial de movimientos</p>
           <div className="grid grid-cols-4 md:grid-cols-5 border-b border-b-gray-300 pb-5 text-center">
             <p>Fecha</p>
             <p className="hidden md:block">Descripción</p>
@@ -424,7 +424,7 @@ const addMovementToFirestore = async (newMovement) => {
         :
         // Cards de movimientos para móvil 
         <div className="border border-gray-300 bg-white rounded-lg w-full">
-          <p className="font-bold text-2xl m-4">Historial de movimientos</p>
+          <p className="font-semibold text-2xl m-4">Historial de movimientos</p>
           <div className="flex flex-col-reverse">
           {countSavings.movements.map((movement, index) => (
             <div  onClick={() => viewMovement(movement)} key={index} className="border h-15 rounded-md border-gray-200 backdrop-blur-md flex justify-between gap-4 mx-2 my-1 p-2 items-center">

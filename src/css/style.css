@@ -1,0 +1,18 @@
+/* COMPONENTS */
+@import './components/headings.css';
+
+
+/* PAGES */
+@import './pages/home.css';
+@import './pages/accounts.css';
+@import './pages/loans.css';
+@import './pages/dashboard.css';
+@import './pages/settings.css';
+@import './pages/help.css';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Varela+Round&display=swap');
+
+
+*{
+    font-family: "Montserrat","Varela Round", sans-serif;
+}
