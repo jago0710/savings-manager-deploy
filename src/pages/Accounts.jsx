@@ -177,7 +177,7 @@ export default function Accounts(){
                         {/** Panel para crear una nueva tarjeta */}
                         <div className={showForm ? "animate-slide-in-right flex flex-col top-0 z-2 right-0 border fixed w-full sm:w-95 h-full bg-white border-gray-300 shadow-lg  rounded-l-xl" : "hidden"}>
                             <div className="flex justify-between items-center border-b border-gray-300 p-5">
-                                <h2 className="text-nowrap text-xl">Crear nueva tarjeta</h2>
+                                <h2 className="text-nowrap text-xl h2-custom">Crear nueva tarjeta</h2>
                                 <button className="duration-500 hover:rotate-90"  onClick={newCard ? () =>window.location.replace("/accounts") : () => setShowForm(!showForm)}>
                                     <LucideX />
                                 </button>
