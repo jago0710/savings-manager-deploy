@@ -1,6 +1,7 @@
-import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, updateProfile } from "firebase/auth";
 import { initializeApp } from 'firebase/app';
-import { createUser, ExistUserInDataBase } from "./database";
+import { createUser, ExistUserInDataBase, getUserByEmail, renameUserInAccounts, updateUserByEmail } from "./database";
+import { getCachedProfilePhoto, setProfilePhoto } from "../utils/profilePhoto.js";
 
 const provider = new GoogleAuthProvider();
 const firebaseConfig = {
@@ -48,13 +49,46 @@ export function LoginGoogle(){
    })
    }
 
+export const USER_UPDATED_EVENT = "user-updated";
+const photoSyncedUids = new Set();
+
+const notifyUserUpdated = () => window.dispatchEvent(new Event(USER_UPDATED_EVENT));
+
+//Restores the photo saved in USERS on other devices
+const syncStoredPhoto = async (user) => {
+   if (!user.photoURL) return;
+   const userDoc = await getUserByEmail(user.email);
+   const photoData = userDoc?.data().photoData;
+   if (photoData && getCachedProfilePhoto(user.photoURL) !== photoData) setProfilePhoto(user.photoURL, photoData);
+}
+
 export const onChangeUser = (setUser) => {
 
    const auth = getAuth();
    onAuthStateChanged(auth, (user) => {
       const usuario = user ? user : null 
       setUser(usuario)
+      if (user && !photoSyncedUids.has(user.uid)) {
+         photoSyncedUids.add(user.uid);
+         syncStoredPhoto(user).catch((error) => console.log("Error al sincronizar la foto: ", error));
+      }
    })
+}
+
+export const updateUserDisplayName = async (newName) => {
+   const user = getAuth().currentUser;
+   const oldName = user.displayName;
+   await updateProfile(user, { displayName: newName });
+   await updateUserByEmail(user.email, { name: newName });
+   await renameUserInAccounts(user.email, oldName, newName, user.photoURL);
+   notifyUserUpdated();
+}
+
+export const updateUserPhoto = async (dataUrl) => {
+   const user = getAuth().currentUser;
+   setProfilePhoto(user.photoURL, dataUrl);
+   await updateUserByEmail(user.email, { photoData: dataUrl });
+   notifyUserUpdated();
 }
 
 export const onSignOut = () => {

@@ -14,9 +14,11 @@ import { Toolbar } from "primereact/toolbar";
 import { Button } from "primereact/button";
 import ButtonTop from "../components/ButtonTop.jsx";
 import { Toast } from "primereact/toast";
-import { CalendarDays, Euro } from "lucide-react";
+import { CalendarDays, Banknote } from "lucide-react";
 import { useParams } from "react-router";
 import { Checkbox } from "primereact/checkbox";
+import { formatCurrency } from "../utils/currency.js";
+import ProfilePhoto from "../components/ProfilePhoto.jsx";
         
         
         
@@ -35,6 +37,7 @@ export default function Loans() {
     const [selectedLoans, setSelectedLoans] = useState(null);
     const [viewAllloans, setViewAllLoans] = useState(false)
     const [payTotal, setPayTotal] = useState(0)
+    const currency = loans[0]?.currency || "EUR";
 
         useEffect(() => {
           if (numberAccount) {
@@ -107,10 +110,7 @@ export default function Loans() {
 
           const amountRow = (rowData) => {
             return (
-                <p>{Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(rowData.amount))}</p>
+                <p>{formatCurrency(rowData.amount, currency)}</p>
             )
           }
 
@@ -123,7 +123,7 @@ export default function Loans() {
           const userRow = (rowData) => {
             return(
                 <span className="flex flex-row gap-2 items-center">
-                    <img className="h-7 w-7 rounded-full" src={rowData.userPhoto} alt="Perfil del usuario" />
+                    <ProfilePhoto className="h-7 w-7 rounded-full" src={rowData.userPhoto} alt="Perfil del usuario" />
                     <p className="truncate">{rowData.user}</p>
                 </span>
             )
@@ -179,10 +179,7 @@ export default function Loans() {
             return(
                 <div className="flex items-center gap-2 font-semibold text-xl md:text-3xl text-gray-700">
                     <p>Total:</p>
-                    <p>{Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(total))}</p>
+                    <p>{formatCurrency(total, currency)}</p>
                 </div>
             )
           }
@@ -291,7 +288,7 @@ export default function Loans() {
         toast.current?.show({ 
           severity: 'success', 
           summary: '¡Pago realizado!', 
-          detail: `Se hizo el pago de ${payTotal}€`, 
+          detail: `Se hizo el pago de ${formatCurrency(payTotal, currency)}`,
           life: 3000 });
         setTimeout(()=> {
           setRefresh(!refresh)
@@ -379,7 +376,7 @@ export default function Loans() {
                             <div className="flex justify-between items-center">
                               <div className="flex gap-2.5 items-center">
                                 <div className="rounded-full h-10 w-10 flex justify-center items-center" >
-                                    <img src={loan.userPhoto} alt="Perfil" className="rounded-full h-10 w-10" />
+                                    <ProfilePhoto src={loan.userPhoto} alt="Perfil" className="rounded-full h-10 w-10" />
                                 </div>
                                 <div>
                                   <p className="text-sm text-gray-700 truncate">{loan.user}</p>
@@ -397,13 +394,10 @@ export default function Loans() {
                               </div>
                               <div className="flex flex-row justify-between items-center border-gray-100">
                                 <span className="flex flex-row items-center text-sm gap-1.5">
-                                  <Euro strokeWidth="1.5" size={15}/>Monto
+                                  <Banknote strokeWidth="1.5" size={15}/>Monto
                                 </span>
                                 <p className="text-md font-semibold text-gray-700">
-                                  {Intl.NumberFormat("de-DE", {
-                                  style: "currency",
-                                  currency: "EUR",
-                                }).format(parseFloat(loan.amount))}</p>
+                                  {formatCurrency(loan.amount, currency)}</p>
                               </div>
                             </div>
                         </div>

@@ -2,54 +2,9 @@
 
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
-const data = [
-  {
-    name: "Ene",
-    Ingresos: 4000,
-    Retiros: 2400,
-    Prestamos: 2050,
-    Beneficios: 1600,
-  },
-  {
-    name: "Feb",
-    Ingresos: 4200,
-    Retiros: 2800,
-    Prestamos: 2050,
-    Beneficios: 1400,
-  },
-  {
-    name: "Mar",
-    Ingresos: 4100,
-    Retiros: 2700,
-    Prestamos: 2050,
-    Beneficios: 1400,
-  },
-  {
-    name: "Abr",
-    Ingresos: 4500,
-    Retiros: 2900,
-    Prestamos: 2050,
-    Beneficios: 1600,
-  },
-  {
-    name: "May",
-    Ingresos: 4300,
-    Retiros: 3100,
-    Prestamos: 2050,
-    Beneficios: 1200,
-  },
-  {
-    name: "Jun",
-    Ingresos: 4300,
-    Retiros: 3100,
-    Prestamos: 2050,
-    Beneficios: 1200,
-  },
-]
-
-export function Recharts() {
+export function Recharts({ data = [] }) {
   return (
-    <section className="flex justify-center relative">
+    <section className="w-full min-w-0 relative">
         <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" />
