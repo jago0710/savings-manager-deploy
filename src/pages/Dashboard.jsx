@@ -11,10 +11,12 @@ import TableDashboard from "../components/TableDashboard";
 import { Toast } from "primereact/toast";
 import { useParams } from "react-router";
 import { Recharts } from "../components/Recharts";
+import useCurrentDate from "../hook/useCurrentDate";
 
 export default function Dashboard() {
     const currentUser = useUser();
     const {numberAccount} = useParams();
+    const now = useCurrentDate();
 
     const [accountDataSelected, setAccountsDataSelected] = useState();//Aqui estará el objeto con los datos de la cuenta
     const [accounts,  setAccounts] = useState([]); // Este es el useState para el Dropdown, no queda muy bien nombrado porque confunde
@@ -134,11 +136,6 @@ export default function Dashboard() {
     setBeneficios(total)
  }
 
- const getChartData = () => {
-    console.log("Creamos el array de objetos para renderizar el calculo mensual");
-    
- }
-
   return (
     <>
       <div className="sm:grid md:flex">
@@ -150,9 +147,10 @@ export default function Dashboard() {
                 options={accounts} optionLabel="label" placeholder="Selecciona una cuenta" className="w-full md:w-14rem" />
             </div>
             
-            <TableDashboard 
+            <TableDashboard key={selectedAccount}
             hidden={!selectedAccount} totalCurrent={total} totalTarget={objetivo} TotalIncome={ingresos} 
-            totalRatreats={retiros} totalLoans={prestamos} totalBenefits={beneficios} chartData={getChartData}>
+            totalRatreats={retiros} totalLoans={prestamos} totalBenefits={beneficios} now={now}
+            currency={accountDataSelected?.currency || "EUR"} movements={accountDataSelected?.movements || []}>
             </TableDashboard>
                 {/** Abajo cuando este en mantenimiento */}
                 <div hidden={!selectedAccount ? false : true} className="m-2 md:mt-2 mt-2 bg-white h-[calc(100%-141px)] md:h-[calc(100vh-89px)] border border-gray-200 rounded-md p-5 flex gap-3 justify-center items-center text-xl md:text-3xl text-gray-500">

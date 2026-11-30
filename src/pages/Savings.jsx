@@ -13,10 +13,12 @@ import { Toast } from 'primereact/toast';
 import { ScrollTop } from "primereact/scrolltop";
 import { confirmDialog, ConfirmDialog } from "primereact/confirmdialog";
 import ButtonTop from "../components/ButtonTop.jsx";
-import { ArrowUpRight, HandCoins, Handshake, PiggyBank, BanknoteArrowDown, ArrowDownLeft, CalendarDays, FileText, ArrowRightLeft, Euro, TrendingUp, TrendingDown, LayoutDashboard } from "lucide-react";
+import { ArrowUpRight, HandCoins, Handshake, PiggyBank, BanknoteArrowDown, ArrowDownLeft, CalendarDays, FileText, ArrowRightLeft, Banknote, TrendingUp, TrendingDown, LayoutDashboard } from "lucide-react";
 import { Tag } from "primereact/tag"
 import CardBank from "../components/CardBank.jsx";
 import CardNew from "../components/CardNew.jsx";
+import { formatCurrency, getCurrencyLocale } from "../utils/currency.js";
+import ProfilePhoto from "../components/ProfilePhoto.jsx";
         
          
 
@@ -28,6 +30,7 @@ export default function Savings() {
   const toast = useRef(null);
 
   const [countSavings, setCountSavings] = useState(null); 
+  const currency = countSavings?.currency || "EUR";
   const [totalMoney, setTotalMoney] = useState(0);
   const [inputValue, setInputValue] = useState();
   const [showDialog, setShowDialog] = useState(false);
@@ -88,13 +91,13 @@ export default function Savings() {
   };
 
   const accept = () => {
-        toast.current.show({ severity: 'success', summary: '¡Prestamo realizado!', detail: `Te has prestado ${inputValue}€`, life: 3000 });
+        toast.current.show({ severity: 'success', summary: '¡Prestamo realizado!', detail: `Te has prestado ${formatCurrency(inputValue, currency)}`, life: 3000 });
         saveValue("Prestamo")
         saveToLoans()
       };
 
   const reject = () => {
-        toast.current.show({ severity: 'success', summary: '¡Retiro con exito!', detail: `Se ha retirado en beneficio ${inputValue}€`, life: 3000 });
+        toast.current.show({ severity: 'success', summary: '¡Retiro con exito!', detail: `Se ha retirado en beneficio ${formatCurrency(inputValue, currency)}`, life: 3000 });
         saveValue()
     };
   
@@ -151,6 +154,7 @@ export default function Savings() {
     const newMovement = {
       id: crypto.randomUUID(),
       date: today.toLocaleDateString(),
+      timestamp: today.toISOString(),
       description: type,
       amount: typeMovement === "Ingresar" ? amount : -amount,
       total: newTotal,
@@ -297,21 +301,10 @@ const addMovementToFirestore = async (newMovement) => {
           <div className="border border-gray-300 rounded-lg p-4 flex flex-col gap-2 bg-white">
             <p className="font-semibold text-2xl">Resumen de la cuenta</p>
             {/**<b className="font-semibold text-3xl">
-              Saldo:{" "}
-              {Intl.NumberFormat("de-DE", {
-                style: "currency",
-                currency: "EUR",
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              }).format(parseFloat(totalMoney))}
+              Saldo: {formatCurrency(totalMoney, currency)}
             </b>
             <p className="text-gray-600">Nº de cuenta: {count}</p> */}
-            <CardBank isFromMoviment title={Intl.NumberFormat("de-DE", {
-                style: "currency",
-                currency: "EUR",
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              }).format(parseFloat(totalMoney))} color={countSavings.color} number={countSavings.number}></CardBank>
+            <CardBank isFromMoviment title={formatCurrency(totalMoney, currency)} color={countSavings.color} number={countSavings.number}></CardBank>
           </div>
           {/**ACCIONES RÁPIDAS NUEVA SECCIÓN */}
           <div className="md:hidden">
@@ -348,7 +341,7 @@ const addMovementToFirestore = async (newMovement) => {
             <div className="grid gap-2 sm:grid-cols-1 lg:grid-cols-1 ">
               <div className="flex flex-col md:flex-row gap-3 items-center">
                 <Dropdown className="w-full md:w-1/2" value={typeMovement} placeholder="Seleccionar una opción" onChange={(e) => setTypeMovement(e.value)} options={movementsOptions} optionLabel="label"  />
-                <InputNumber className="p-inputtext-md w-full" inputStyle={{width: '100%'}} placeholder="Ingresa una cantidad..." value={inputValue} onValueChange={(e) => setInputValue(e.value)} step={0.25} showButtons mode="currency" currency="EUR" locale="es-ES" decrementButtonClassName="p-button-secondary" incrementButtonClassName="p-button-secondary" min={0} />
+                <InputNumber className="p-inputtext-md w-full" inputStyle={{width: '100%'}} placeholder="Ingresa una cantidad..." value={inputValue} onValueChange={(e) => setInputValue(e.value)} step={0.25} showButtons mode="currency" currency={currency} locale={getCurrencyLocale(currency)} decrementButtonClassName="p-button-secondary" incrementButtonClassName="p-button-secondary" min={0} />
               </div>
               <div className="flex flex-col gap-2">
               <Toast position={screen.width < 500 ? "top-center" : "top-right"} ref={toast} />
@@ -357,10 +350,7 @@ const addMovementToFirestore = async (newMovement) => {
             : <div className="grid grid-cols-4 sm:grid-cols-4 gap-2">
               {[5, 10, 20, 50].map((num) => (
                 <Button key={num} onClick={() => inputValue ? setInputValue(inputValue + parseFloat(num)) : setInputValue(parseFloat(num))} type="submit" 
-                label={Intl.NumberFormat("de-DE", {
-                    style: "currency",
-                    currency: "EUR",
-                  }).format(num)} severity="secondary" text raised></Button>
+                label={formatCurrency(num, currency)} severity="secondary" text raised></Button>
               ))}
             </div>}
               <Button pt={{root : {class : 'bg-gray-500 text-white rounded-md w-full p-3'}}} className="w-full" type="submit"  label="Registrar movimiento" severity="secondary" text raised onClick={(e) => verify(e)}/>
@@ -398,20 +388,14 @@ const addMovementToFirestore = async (newMovement) => {
                     {movement.description}
                   </p>
                   <p className={movement.description == "Ingresar" ? "text-green-700" : movement.description == "Retirar" ? "text-red-600" : movement.description == "Prestamo" ?  "text-orange-500" : "text-blue-500"}>
-                    {Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(movement.amount))}
+                    {formatCurrency(movement.amount, currency)}
                   </p>
                   <p>
-                    {Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(movement.total))}
+                    {formatCurrency(movement.total, currency)}
                   </p>
 
                     <span className="flex items-center gap-2">
-                    <img className="rounded-full h-7 w-7" src={movement.userPhoto} alt="Perfil de usuario" />
+                    <ProfilePhoto className="rounded-full h-7 w-7" src={movement.userPhoto} alt="Perfil de usuario" />
                     <p className="truncate">{movement.user}</p>
                   </span>
                 </div>
@@ -430,7 +414,7 @@ const addMovementToFirestore = async (newMovement) => {
             <div  onClick={() => viewMovement(movement)} key={index} className="border h-15 rounded-md border-gray-200 backdrop-blur-md flex justify-between gap-4 mx-2 my-1 p-2 items-center">
               <div className="flex items-center">
               <div className="rounded-full h-10 w-10 flex justify-center items-center" >
-                  <img src={movement.userPhoto} alt="Perfil" className="rounded-full h-9 w-9" />
+                  <ProfilePhoto src={movement.userPhoto} alt="Perfil" className="rounded-full h-9 w-9" />
               </div>         
               <div className="flex flex-col gap-1 relative -left-1">
                 <div className="flex flex-row gap-1 items-center justify-start">
@@ -445,14 +429,8 @@ const addMovementToFirestore = async (newMovement) => {
               </div>
               <div className="flex flex-col gap-1 items-end">
                 <p className="font-semibold">
-                  {Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(movement.amount))}</p>
-                <p className="text-gray-300 text-sm">{Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(movement.total))}</p>
+                  {formatCurrency(movement.amount, currency)}</p>
+                <p className="text-gray-300 text-sm">{formatCurrency(movement.total, currency)}</p>
               </div>
             </div>
         ))}
@@ -464,7 +442,7 @@ const addMovementToFirestore = async (newMovement) => {
                 ?
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-row items-center gap-2">
-                      <img className="rounded-full" src={detailMovement.userPhoto} alt="Perfil" height={35} width={35}/>
+                      <ProfilePhoto className="rounded-full h-[35px] w-[35px]" src={detailMovement.userPhoto} alt="Perfil" />
                       <p className="truncate">{detailMovement.user}</p>
                   </div>
                   
@@ -484,17 +462,14 @@ const addMovementToFirestore = async (newMovement) => {
 
                   <div className="flex flex-row justify-between items-center border-b border-gray-100 pb-2">
                     <span className="flex flex-row text-sm gap-1.5">
-                      <Euro strokeWidth="1.5" size={20}/>Monto
+                      <Banknote strokeWidth="1.5" size={20}/>Monto
                     </span>
                     <p className={
                       detailMovement.description == "Ingresar" ? "text-green-600 text-lg font-semibold" 
                       : detailMovement.description == "Retirar" ? "text-red-600 text-lg font-semibold" 
                       : detailMovement.description == "Prestamo" ?  "text-orange-500 text-lg font-semibold" 
                       : "text-cyan-500  text-xl font-semibold"}>
-                      {Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(detailMovement.amount))}</p>
+                      {formatCurrency(detailMovement.amount, currency)}</p>
                   </div>
 
                   <div className="flex flex-row justify-between items-center">
@@ -505,10 +480,7 @@ const addMovementToFirestore = async (newMovement) => {
                       Total
                     </span>
                     <p className="text-lg font-semibold">
-                      {Intl.NumberFormat("de-DE", {
-                      style: "currency",
-                      currency: "EUR",
-                    }).format(parseFloat(detailMovement.total))}</p>
+                      {formatCurrency(detailMovement.total, currency)}</p>
                   </div>
                 </div>
                 :<p>No hay datos.</p>}

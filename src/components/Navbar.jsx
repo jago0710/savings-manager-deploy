@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Home, Settings, Menu, LayoutDashboard, LogOut, WalletCardsIcon, HandCoins, HelpCircleIcon} from "lucide-react";
 import closeSession from "./CloseSession";
 import useUser from "../hook/useUser";
+import usePhotoSrc from "../hook/usePhotoSrc.jsx";
 import { Chip } from "primereact/chip";
 import { Skeleton } from "primereact/skeleton";
 import { href } from "react-router";
@@ -11,6 +12,7 @@ export default function Navbar({page}) {
   const [open, setOpen] = useState(false);
   const currentPath = window.location.pathname;
   const user = useUser();
+  const photo = usePhotoSrc(user.photoURL);
   
   const routes = [
     { href: "/home", label: "Inicio", icon: Home },
@@ -46,8 +48,8 @@ export default function Navbar({page}) {
         >
             <div className="mb-4 flex flex-col gap-2  mt-15 md:mt-0">
                 <h1 className="hidden md:block ml-2 text-2xl font-semibold mb-2"><b className="text-red-600">/ </b>SAVINGS BANK</h1>
-                {user.displayName && user.photoURL
-                ? <Chip label={user.displayName} image={user.photoURL} imageAlt="Foto perfil" /> 
+                {user.displayName && photo
+                ? <Chip label={user.displayName} image={photo} imageAlt="Foto perfil" /> 
                 : <Skeleton height="2rem" borderRadius="16px"></Skeleton>}
             </div>
           <nav className="flex flex-col gap-3">
